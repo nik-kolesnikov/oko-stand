@@ -1,11 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демонстрация виджета ОКО ТПУ</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tpu-green: #008a3c;
+            --tpu-green-hover: #007030;
+            --bg-color: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #1a202c;
+            --text-muted: #5a6577;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            max-width: 580px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--tpu-green);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e6f4ec;
+            color: var(--tpu-green);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--tpu-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .hint-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-reset {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-reset:hover {
+            border-color: var(--tpu-green);
+            color: var(--tpu-green);
+            background: #f0fdf4;
+        }
+    </style>
 </head>
 <body>
+
+    <main class="card">
+        <div class="badge">
+            <span class="badge-dot"></span>
+            Тестовый стенд
+        </div>
+        <h1>Демонстрация виджета ОКО ТПУ</h1>
+        <p>
+            Эта страница имитирует работу реального веб-сервиса университета. 
+            Виджет оценки качества должен автоматически загрузиться и появиться в правом нижнем углу экрана.
+        </p>
+
+        <div class="hint-box">
+            <span>Виджет скрылся после закрытия или оценки?</span>
+            <button class="btn-reset" onclick="resetWidget()">Сбросить и показать снова</button>
+        </div>
+    </main>
+
+    <script>
+        function resetWidget() {
+            // Очищаем ключ виджета в localStorage для повторного тестирования
+            Object.keys(localStorage).forEach(function(key) {
+                if (key.startsWith('oko:')) {
+                    localStorage.removeItem(key);
+                }
+            });
+            location.reload();
+        }
+    </script>
+
     <!-- ОКО ТПУ: виджет оценки -->
     <script>
       (function (d, w) {
@@ -18,4 +179,3 @@
     </script>
 </body>
 </html>
-//pk_gOl1aZv08Q0bdLRkeXUsff0lUQoib1QMje8MewtGHwg
